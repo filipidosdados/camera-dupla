@@ -1,5 +1,5 @@
 const API='https://qiqrckyexxofesvfufzc.supabase.co/functions/v1/camera-dupla';
-const CHECKOUT=''; // https://pay.cakto.com.br/... entra aqui quando o produto existir na Cakto
+const CHECKOUT='https://pay.cakto.com.br/3dirt7w_1592328';
 const $=i=>document.getElementById(i);
 const guarda={ler(){try{return JSON.parse(localStorage.getItem('fc-compras'))||[]}catch{return[]}},por(t){try{localStorage.setItem('fc-compras',JSON.stringify([t,...this.ler()].slice(0,5)))}catch{}}};
 async function pede(b){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({acao:'meu_serial',...b})});const j=await r.json();if(!r.ok)throw Object.assign(Error(j.mensagem||'Não deu certo. Tente de novo.'),{codigo:j.erro});return j.chave}
